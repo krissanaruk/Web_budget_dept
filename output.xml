@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.1 on win32)" generated="2025-12-23T10:46:07.552004" rpa="false" schemaversion="5">
+<suite id="s1" name="Registry" source="C:\Users\krissanaruks\Web_budget_dept\Registry.robot">
+<kw name="Set Screenshot Directory" owner="SeleniumLibrary" type="SETUP">
+<arg>${OUTPUT DIR}${/}screenshots</arg>
+<doc>Sets the directory for captured screenshots.</doc>
+<status status="PASS" start="2025-12-23T10:46:07.723967" elapsed="0.000479"/>
+</kw>
+<test id="s1-t1" name="Add REGIS Success" line="28">
+<kw name="Login And Navigate To App" type="SETUP">
+<kw name="Open Browser To Login Page" owner="login_resource">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-12-23T10:46:07.725680" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000023C47DD2270&gt;</msg>
+<var>${chrome_options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>selenium</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-12-23T10:46:07.725485" elapsed="0.000223"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-notifications</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-12-23T10:46:07.725783" elapsed="0.000075"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:07.726078" level="INFO">Opening browser 'Chrome' to base url 'https://neb.centerapp.io/center-web/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-12-23T10:46:07.725929" elapsed="2.744970"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-12-23T10:46:10.471061" elapsed="0.029272"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:10.500497" elapsed="0.223690"/>
+</kw>
+<status status="PASS" start="2025-12-23T10:46:07.725352" elapsed="2.998944"/>
+</kw>
+<kw name="Perform Login" owner="login_resource">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:10.724938" level="INFO">Typing text 'dept-unit@neb.go.th' into text field 'xpath=//*[@id="root"]/div/main/div/div[2]/div/div[2]/div[1]/input'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:10.724708" elapsed="0.100186"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:10.825248" level="INFO">Typing text 'P@ssw0rd' into text field 'xpath=//*[@id="root"]/div/main/div/div[2]/div/div[2]/div[1]/span/input'.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:10.825052" elapsed="0.061995"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:10.890031" level="INFO">Clicking element 'xpath=//*[@id="root"]/div/main/div/div[2]/div/div[2]/div[3]/button'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:10.888258" elapsed="0.057244"/>
+</kw>
+<arg>${DEPT_EMAIL}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2025-12-23T10:46:10.724456" elapsed="0.221838"/>
+</kw>
+<kw name="Wait Until Location Is" owner="SeleniumLibrary">
+<arg>${Main_URL}</arg>
+<arg>30s</arg>
+<doc>Waits until the current URL is ``expected``.</doc>
+<status status="PASS" start="2025-12-23T10:46:10.947337" elapsed="2.166400"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//li[@title='แอปพลิเคชันของฉัน']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.113946" elapsed="0.088853"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:13.204814" level="INFO">Clicking element 'xpath=//li[@title='แอปพลิเคชันของฉัน']'.</msg>
+<arg>xpath=//li[@title='แอปพลิเคชันของฉัน']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.204114" elapsed="0.172814"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:13.377371" level="INFO">${c2web_locator} = xpath=//*[contains(text(), 'C2-WEB')]</msg>
+<var>${c2web_locator}</var>
+<arg>xpath=//*[contains(text(), 'C2-WEB')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.377160" elapsed="0.000235"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${c2web_locator}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.377481" elapsed="0.285736"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:13.663562" level="INFO">Clicking element 'xpath=//*[contains(text(), 'C2-WEB')]'.</msg>
+<arg>${c2web_locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.663370" elapsed="0.123386"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${c2web_locator}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.786918" elapsed="0.013598"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=iframemicroapp</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:13.800659" elapsed="3.018949"/>
+</kw>
+<kw name="Select Frame" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:16.821818" level="INFO">Selecting frame 'id=iframemicroapp'.</msg>
+<arg>id=iframemicroapp</arg>
+<doc>Sets frame identified by ``locator`` as the current frame.</doc>
+<status status="PASS" start="2025-12-23T10:46:16.820803" elapsed="0.037964"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:21.859688" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:16.858922" elapsed="5.000865"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//span[normalize-space()='หน่วยงาน/กรม']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:21.859934" elapsed="0.014957"/>
+</kw>
+<status status="PASS" start="2025-12-23T10:46:07.725149" elapsed="14.149821"/>
+</kw>
+<kw name="Go TO REGISTRATION">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:21.875510" level="INFO">Clicking element 'xpath=//span[normalize-space()='หน่วยงาน/กรม']'.</msg>
+<arg>xpath=//span[normalize-space()='หน่วยงาน/กรม']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:21.875396" elapsed="0.093989"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[contains(text(), 'จัดทำคำของบประมาณ (2.4)')]</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:21.969742" elapsed="0.025181"/>
+</kw>
+<arg>5x</arg>
+<arg>1s</arg>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath=//div[contains(text(), 'จัดทำคำของบประมาณ (2.4)')]</arg>
+<arg>30s</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2025-12-23T10:46:21.969542" elapsed="0.025573"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:21.995410" level="INFO">Clicking element 'xpath=//div[contains(text(), 'จัดทำคำของบประมาณ (2.4)')]'.</msg>
+<arg>xpath=//div[contains(text(), 'จัดทำคำของบประมาณ (2.4)')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:21.995250" elapsed="0.161886"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[contains(text(), 'ทะเบียนรายการ (หน่วยงาน)')]</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.157279" elapsed="0.017067"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:22.174654" level="INFO">Clicking element 'xpath=//div[contains(text(), 'ทะเบียนรายการ (หน่วยงาน)')]'.</msg>
+<arg>xpath=//div[contains(text(), 'ทะเบียนรายการ (หน่วยงาน)')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.174497" elapsed="0.098194"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[contains(text(), 'รายการข้อมูล')]</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.272863" elapsed="0.077661"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:22.373721" level="INFO">Element 'xpath=//div[contains(text(), 'รายการข้อมูล')]' contains text 'รายการข้อมูล'.</msg>
+<arg>xpath=//div[contains(text(), 'รายการข้อมูล')]</arg>
+<arg>รายการข้อมูล</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.350760" elapsed="0.023052"/>
+</kw>
+<status status="PASS" start="2025-12-23T10:46:21.875224" elapsed="0.498678"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[normalize-space()='เพิ่มรายการ']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.374216" elapsed="0.017097"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:22.391901" level="INFO">Clicking element 'xpath=//button[normalize-space()='เพิ่มรายการ']'.</msg>
+<arg>xpath=//button[normalize-space()='เพิ่มรายการ']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.391648" elapsed="0.321708"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[normalize-space()='เลือกรายการกลาง']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.714243" elapsed="0.018312"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:22.732963" level="INFO">Clicking element 'xpath=//button[normalize-space()='เลือกรายการกลาง']'.</msg>
+<arg>xpath=//button[normalize-space()='เลือกรายการกลาง']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:22.732790" elapsed="0.297352"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='radio' and @value='1']/following-sibling::div[contains(@class, 'mdc-radio__background')]</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:23.030405" elapsed="0.012390"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:23.043292" level="INFO">Clicking element 'xpath=//mat-radio-button[.//input[@type='radio' and @value='1']]'.</msg>
+<arg>xpath=//mat-radio-button[.//input[@type='radio' and @value='1']]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:23.043082" elapsed="0.165973"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:24.210187" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:23.209463" elapsed="1.001047"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:24.213262" level="INFO">Clicking element 'xpath=//mat-radio-button[.//input[@type='radio' and @value='1']]'.</msg>
+<arg>xpath=//mat-radio-button[.//input[@type='radio' and @value='1']]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:24.212657" elapsed="0.069542"/>
+</kw>
+<kw name="Select Option In Dialog">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:24.283175" level="INFO">${dropdown_xpath} = xpath=//mat-dialog-container//label[contains(., 'กลุ่มรายการ')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</msg>
+<var>${dropdown_xpath}</var>
+<arg>xpath=//mat-dialog-container//label[contains(., '${LABEL_NAME}')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:24.282705" elapsed="0.000498"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${dropdown_xpath}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:24.283286" elapsed="0.010251"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:24.297830" level="INFO">${element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.126")&gt;</msg>
+<var>${element}</var>
+<arg>${dropdown_xpath}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:24.293679" elapsed="0.004181"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:24.298242" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.126")&gt;'</msg>
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2025-12-23T10:46:24.297958" elapsed="0.009191"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:25.307838" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:24.307266" elapsed="1.000807"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//span[normalize-space()='${OPTION_TEXT}']</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.308437" elapsed="0.017915"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:25.326791" level="INFO">Clicking element 'xpath=//span[normalize-space()='ราคามาตรฐานครุภัณฑ์ (สงป.)']'.</msg>
+<arg>xpath=//span[normalize-space()='${OPTION_TEXT}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.326470" elapsed="0.052151"/>
+</kw>
+<arg>กลุ่มรายการ</arg>
+<arg>ราคามาตรฐานครุภัณฑ์ (สงป.)</arg>
+<doc>เลือก Dropdown</doc>
+<status status="PASS" start="2025-12-23T10:46:24.282496" elapsed="1.096285"/>
+</kw>
+<kw name="Select Option In Dialog">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:25.379362" level="INFO">${dropdown_xpath} = xpath=//mat-dialog-container//label[contains(., 'ประเภทรายการ')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</msg>
+<var>${dropdown_xpath}</var>
+<arg>xpath=//mat-dialog-container//label[contains(., '${LABEL_NAME}')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.379241" elapsed="0.000153"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${dropdown_xpath}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.379500" elapsed="0.028938"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:25.413932" level="INFO">${element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.130")&gt;</msg>
+<var>${element}</var>
+<arg>${dropdown_xpath}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.408664" elapsed="0.005297"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:25.414649" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.130")&gt;'</msg>
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.414297" elapsed="0.007978"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:26.422835" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:25.422440" elapsed="1.000499"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//span[normalize-space()='${OPTION_TEXT}']</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.423081" elapsed="0.026901"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:26.450291" level="INFO">Clicking element 'xpath=//span[normalize-space()='0801 : ครุภัณฑ์ก่อสร้าง']'.</msg>
+<arg>xpath=//span[normalize-space()='${OPTION_TEXT}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.450111" elapsed="0.073656"/>
+</kw>
+<arg>ประเภทรายการ</arg>
+<arg>0801 : ครุภัณฑ์ก่อสร้าง</arg>
+<doc>เลือก Dropdown</doc>
+<status status="PASS" start="2025-12-23T10:46:25.379029" elapsed="1.144835"/>
+</kw>
+<kw name="Select Option In Dialog">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:26.524457" level="INFO">${dropdown_xpath} = xpath=//mat-dialog-container//label[contains(., 'หมวดรายจ่ายย่อย')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</msg>
+<var>${dropdown_xpath}</var>
+<arg>xpath=//mat-dialog-container//label[contains(., '${LABEL_NAME}')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.524334" elapsed="0.000142"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${dropdown_xpath}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.524539" elapsed="0.013427"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:26.543631" level="INFO">${element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.134")&gt;</msg>
+<var>${element}</var>
+<arg>${dropdown_xpath}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.538130" elapsed="0.005557"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:26.544084" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.134")&gt;'</msg>
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.543810" elapsed="0.007539"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:27.551919" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:26.551540" elapsed="1.000513"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//span[normalize-space()='${OPTION_TEXT}']</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:27.552204" elapsed="0.016574"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:27.569172" level="INFO">Clicking element 'xpath=//span[normalize-space()='600 : ค่าครุภัณฑ์']'.</msg>
+<arg>xpath=//span[normalize-space()='${OPTION_TEXT}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:27.568938" elapsed="0.141363"/>
+</kw>
+<arg>หมวดรายจ่ายย่อย</arg>
+<arg>600 : ค่าครุภัณฑ์</arg>
+<doc>เลือก Dropdown</doc>
+<status status="PASS" start="2025-12-23T10:46:26.524127" elapsed="1.186274"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:27.711101" level="INFO">Clicking element 'xpath=//mat-dialog-container//button[normalize-space()='ค้นหา']'.</msg>
+<arg>xpath=//mat-dialog-container//button[normalize-space()='ค้นหา']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:27.710906" elapsed="0.146997"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//mat-dialog-container//tbody//tr[1]//mat-radio-button</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:27.858688" elapsed="0.246660"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:28.105782" level="INFO">Clicking element 'xpath=//mat-dialog-container//tbody//tr[1]//mat-radio-button'.</msg>
+<arg>xpath=//mat-dialog-container//tbody//tr[1]//mat-radio-button</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:28.105603" elapsed="0.187094"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:28.293292" level="INFO">Clicking element 'xpath=//mat-dialog-container//button[normalize-space()='บันทึก']'.</msg>
+<arg>xpath=//mat-dialog-container//button[normalize-space()='บันทึก']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:28.293089" elapsed="0.109788"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>xpath=//mat-dialog-container</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:28.403335" elapsed="0.276313"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//label[normalize-space()='ชื่อรายการ (เพิ่มเติม)']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:28.680021" elapsed="0.012172"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:28.692703" level="INFO">Typing text '(TER)' into text field 'xpath=//textarea[@placeholder='กรุณาเลือก']'.</msg>
+<arg>xpath=//textarea[@placeholder='กรุณาเลือก']</arg>
+<arg>${ชื่อรายการเพิ่มเติม}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:28.692474" elapsed="0.056831"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${Operation area_button}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2025-12-23T10:46:28.749628" elapsed="0.295296"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:29.045513" level="INFO">Clicking element 'xpath=//div[contains(text(), 'เพิ่มพื้นที่ดำเนินการ')]'.</msg>
+<arg>${Operation area_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.045277" elapsed="0.134603"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//mat-radio-button[.//input[@type='radio' and @value='Y']]</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.180217" elapsed="0.019325"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:29.200052" level="INFO">Clicking element 'xpath=//mat-radio-button[.//input[@type='radio' and @value='Y']]'.</msg>
+<arg>xpath=//mat-radio-button[.//input[@type='radio' and @value='Y']]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.199851" elapsed="0.133396"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:29.333704" level="INFO">Clicking element 'xpath=//mat-dialog-container//button[normalize-space()='บันทึก']'.</msg>
+<arg>xpath=//mat-dialog-container//button[normalize-space()='บันทึก']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.333512" elapsed="0.100766"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@class, 'swal2-confirm')]</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.434687" elapsed="0.249417"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:29.684544" level="INFO">Clicking element 'xpath=//button[contains(@class, 'swal2-confirm')]'.</msg>
+<arg>xpath=//button[contains(@class, 'swal2-confirm')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.684365" elapsed="0.072452"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//*[contains(normalize-space(), 'ส่วนกลาง (ดำเนินการทั่วประเทศ หรือไม่สามารถระบุพื้นที่ดำเนินการได้)')]</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.757129" elapsed="0.031958"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:29.789560" level="INFO">${unit_dropdown} = xpath=//label[contains(normalize-space(), 'หน่วยนับ')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</msg>
+<var>${unit_dropdown}</var>
+<arg>xpath=//label[contains(normalize-space(), 'หน่วยนับ')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.789365" elapsed="0.000220"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${unit_dropdown}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.789785" elapsed="0.012121"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:29.802384" level="INFO">Clicking element 'xpath=//label[contains(normalize-space(), 'หน่วยนับ')]/following::mat-select[1]//div[contains(@class, 'mat-mdc-select-trigger')]'.</msg>
+<arg>${unit_dropdown}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:29.802163" elapsed="0.425663"/>
+</kw>
+<kw name="Input Date Successfully">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:30.228613" level="INFO">${start_locator} = xpath=//label[contains(normalize-space(), 'วันที่เริ่มใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1]</msg>
+<var>${start_locator}</var>
+<arg>xpath=//label[contains(normalize-space(), 'วันที่เริ่มใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:30.228493" elapsed="0.000144"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${start_locator}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:30.228715" elapsed="0.081103"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:30.320628" level="INFO">${elem_start} = &lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.93")&gt;</msg>
+<var>${elem_start}</var>
+<arg>${start_locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:30.311003" elapsed="0.009667"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:30.321117" level="INFO">Executing JavaScript:
+arguments[0].removeAttribute('readonly');
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.93")&gt;'</msg>
+<arg>arguments[0].removeAttribute('readonly');</arg>
+<arg>ARGUMENTS</arg>
+<arg>${elem_start}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2025-12-23T10:46:30.320800" elapsed="0.003108"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:30.324166" level="INFO">Typing text '01/01/2025' into text field 'xpath=//label[contains(normalize-space(), 'วันที่เริ่มใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1]'.</msg>
+<arg>${start_locator}</arg>
+<arg>${START_DATE}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:30.324017" elapsed="0.105372"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:30.429937" level="INFO">Sending key(s) ('ENTER',) to xpath=//label[contains(normalize-space(), 'วันที่เริ่มใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1] element.</msg>
+<msg time="2025-12-23T10:46:30.859453" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2025-12-23T10:46:30.859535" level="INFO">Releasing special key ENTER.</msg>
+<arg>${start_locator}</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-12-23T10:46:30.429563" elapsed="0.651031"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:31.081065" level="INFO">Sending key(s) ('TAB',) to xpath=//label[contains(normalize-space(), 'วันที่เริ่มใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1] element.</msg>
+<msg time="2025-12-23T10:46:31.558285" level="INFO">Pressing special key TAB to element.</msg>
+<msg time="2025-12-23T10:46:31.558358" level="INFO">Releasing special key TAB.</msg>
+<arg>${start_locator}</arg>
+<arg>TAB</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-12-23T10:46:31.080756" elapsed="0.496228"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:32.078278" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:31.577891" elapsed="0.500527"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-23T10:46:32.078806" level="INFO">${end_locator} = xpath=//label[contains(normalize-space(), 'วันที่สิ้นสุดใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1]</msg>
+<var>${end_locator}</var>
+<arg>xpath=//label[contains(normalize-space(), 'วันที่สิ้นสุดใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.078587" elapsed="0.000251"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:32.086876" level="INFO">${elem_end} = &lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.94")&gt;</msg>
+<var>${elem_end}</var>
+<arg>${end_locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.078938" elapsed="0.007971"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:32.087394" level="INFO">Executing JavaScript:
+arguments[0].removeAttribute('readonly');
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="263e1639d0a66fbe3c651823d046df9f", element="f.4F25E0113F95E1C0C8A1A28CBB39FDAA.d.99F2CABB6BEF5CFA5E4B2B13ED8AFFB5.e.94")&gt;'</msg>
+<arg>arguments[0].removeAttribute('readonly');</arg>
+<arg>ARGUMENTS</arg>
+<arg>${elem_end}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.087001" elapsed="0.002595"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:32.089833" level="INFO">Typing text '28/06/2025' into text field 'xpath=//label[contains(normalize-space(), 'วันที่สิ้นสุดใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1]'.</msg>
+<arg>${end_locator}</arg>
+<arg>${END_DATE}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.089689" elapsed="0.077049"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:32.167202" level="INFO">Sending key(s) ('ENTER',) to xpath=//label[contains(normalize-space(), 'วันที่สิ้นสุดใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1] element.</msg>
+<msg time="2025-12-23T10:46:32.463583" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2025-12-23T10:46:32.463643" level="INFO">Releasing special key ENTER.</msg>
+<arg>${end_locator}</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.166872" elapsed="0.311948"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:32.479365" level="INFO">Sending key(s) ('TAB',) to xpath=//label[contains(normalize-space(), 'วันที่สิ้นสุดใช้งาน')]/following::input[@placeholder='ว/ด/ป'][1] element.</msg>
+<msg time="2025-12-23T10:46:32.781494" level="INFO">Pressing special key TAB to element.</msg>
+<msg time="2025-12-23T10:46:32.781576" level="INFO">Releasing special key TAB.</msg>
+<arg>${end_locator}</arg>
+<arg>TAB</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.479000" elapsed="0.311097"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:33.290723" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:32.790267" elapsed="0.500762"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:33.292078" level="INFO">Clicking element 'xpath=//label[contains(normalize-space(), 'สถานะการใช้งาน')]'.</msg>
+<arg>xpath=//label[contains(normalize-space(), 'สถานะการใช้งาน')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:33.291488" elapsed="0.068417"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:34.360905" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:33.360036" elapsed="1.001188"/>
+</kw>
+<arg>01/01/2025</arg>
+<arg>28/06/2025</arg>
+<doc>กรอกวันที่ให้ตรงปีงบประมาณและปิดปฏิทินให้เรียบร้อย</doc>
+<status status="PASS" start="2025-12-23T10:46:30.228186" elapsed="4.133611"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//label[normalize-space()='ปิดใช้งาน']</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.363187" elapsed="0.018324"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:34.381936" level="INFO">Clicking element 'xpath=//label[normalize-space()='ปิดใช้งาน']'.</msg>
+<arg>xpath=//label[normalize-space()='ปิดใช้งาน']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.381795" elapsed="0.050298"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//label[normalize-space()='เปิดใช้งาน']</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.432359" elapsed="0.010614"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:34.445518" level="INFO">Clicking element 'xpath=//button[normalize-space()='บันทึก']'.</msg>
+<arg>xpath=//button[normalize-space()='บันทึก']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.444202" elapsed="0.068438"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>ตกลง</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.513037" elapsed="0.029231"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-12-23T10:46:34.542747" level="INFO">Clicking button 'ตกลง'.</msg>
+<arg>ตกลง</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.542565" elapsed="0.067059"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-23T10:46:36.610679" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-23T10:46:34.609847" elapsed="2.001231"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-12-23T10:46:36.612511" elapsed="2.172835"/>
+</kw>
+<doc>เพิ่มทะเบียนรายการสำเร็จ</doc>
+<tag>e2e</tag>
+<tag>integration</tag>
+<status status="PASS" start="2025-12-23T10:46:07.724583" elapsed="31.061926"/>
+</test>
+<status status="PASS" start="2025-12-23T10:46:07.552858" elapsed="31.238403"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">e2e</stat>
+<stat pass="1" fail="0" skip="0">integration</stat>
+</tag>
+<suite>
+<stat name="Registry" id="s1" pass="1" fail="0" skip="0">Registry</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
